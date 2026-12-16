@@ -1,6 +1,6 @@
-# SAP BDC Sales 360 — Public (anonymous) build
+# SAP BDC Sales — Public (anonymous) build
 
-A static, no-login public build of the SAP BDC Sales 360 dashboard, deployed to
+A static, no-login public build of the SAP BDC Sales dashboard, deployed to
 GitHub Pages. Dashboards render from a **point-in-time data snapshot** (no Snowflake
 connection, no credentials in the browser). The site opens on the Executive Dashboard,
 second in the menu directly beneath Ask Cortex.
@@ -13,7 +13,7 @@ second in the menu directly beneath Ask Cortex.
 
 - **Dashboards:** built with `VITE_STATIC=1`. The client reads pre-baked JSON in
   `public/data/*.json` instead of a live `/api`.
-- **Customer filter:** Sales 360 filters on include/exclude across ~1,400 customers — a
+- **Customer filter:** Sales filters on include/exclude across ~1,400 customers — a
   pre-baked power set is infeasible, so the public build **bakes the all-customers view**
   and disables the customer filter (Sidebar `showFilters` gate). Forecast is baked per
   version (PLAN / REVISED / STRETCH).
@@ -37,6 +37,6 @@ python3 -m http.server -d dist    # preview
 ## Deploy
 
 Push to `main` → `.github/workflows/deploy.yml` builds with
-`BASE_PATH=/sales-360-public/` and publishes `dist/` to GitHub Pages.
+`BASE_PATH=/sap-bdc-sales-public/` and publishes `dist/` to GitHub Pages.
 
 No secrets are stored in this repo. It contains only synthetic SAP demo data.
